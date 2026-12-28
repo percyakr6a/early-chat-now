@@ -23,6 +23,7 @@ export type Database = {
           role_title: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           initials: string
@@ -52,6 +53,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           excerpt: string
@@ -82,6 +84,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           batch_year?: string
           created_at?: string
@@ -105,6 +108,7 @@ export type Database = {
           session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -143,6 +147,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number | null
           created_at?: string
@@ -186,6 +191,7 @@ export type Database = {
           session_date: string | null
           session_no: number | null
         }
+        ComputedFields: never
         Insert: {
           batch_input?: string
           created_at?: string
@@ -214,6 +220,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -239,7 +246,7 @@ export type Database = {
         Returns: boolean
       }
       session_seat_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           session_id: string
           taken: number
