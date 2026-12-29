@@ -11,31 +11,81 @@ export const Route = createFileRoute("/projects")({
 });
 
 export function ProjectsOverview({ sessions }: { sessions: Awaited<ReturnType<typeof getSessions>> }) {
+  const medEdSessions = sessions.filter((session) => session.slug === "bls-project");
+  const researchSessions = sessions.filter((session) => session.slug === "research-discourse");
+  const categorizedSlugs = new Set(["bls-project", "research-discourse"]);
+  const otherSessions = sessions.filter((session) => !categorizedSlugs.has(session.slug));
+
   return (
     <PageShell>
-      <PageHero eyebrow="The calendar / live">
-        Upcoming <span className="text-navy/40">Projects.</span>
+      <PageHero eyebrow="Project areas / live">
+        Choose your <span className="text-navy/40">project.</span>
       </PageHero>
 
       <section className="px-5 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-[1400px]">
           <p className="max-w-2xl text-xl leading-relaxed text-navy">
-             Med-ed workshops, short-term research paper projects, and open discourse sessions for students who would rather learn by trying together.
+            Explore medical education, community initiatives, and research projects from SRF CMC.
           </p>
 
-           <div className="mt-16">
-             <SectionLabel>UPCOMING / OPEN SESSIONS / TERM-1</SectionLabel>
-            <h2 className="mt-6 max-w-3xl text-4xl leading-[0.95] text-navy md:text-6xl">
-              Choose a door <span className="text-navy/40">into the work.</span>
-            </h2>
-             <p className="mt-6 max-w-2xl text-lg text-navy/70"></p>
-          </div>
+          <div className="mt-16">
+            <SectionLabel>PROJECT AREAS</SectionLabel>
+            <div className="mt-12 space-y-16">
+              <section aria-labelledby="med-ed-heading">
+                <SectionLabel>01 / MED ED</SectionLabel>
+                <h2 id="med-ed-heading" className="mt-4 text-3xl text-navy md:text-4xl">
+                  Med Ed
+                </h2>
+                <div className="mt-7 max-w-2xl">
+                  <SessionList sessions={medEdSessions} className="md:grid-cols-1" />
+                </div>
+              </section>
 
-          <div className="mt-14">
-            <SessionList sessions={sessions} />
+              <section aria-labelledby="humanity-heading">
+                <SectionLabel>02 / HUMANITY INITIATIVE</SectionLabel>
+                <h2 id="humanity-heading" className="mt-4 text-3xl text-navy md:text-4xl">
+                  Humanity Initiative
+                </h2>
+                <div className="mt-7 grid gap-6 md:grid-cols-2">
+                  <ProjectNameCard title="Medical Camp" />
+                </div>
+              </section>
+
+              <section aria-labelledby="research-heading">
+                <SectionLabel>03 / RESEARCH</SectionLabel>
+                <h2 id="research-heading" className="mt-4 text-3xl text-navy md:text-4xl">
+                  Research
+                </h2>
+                <div className="mt-7 grid gap-6 md:grid-cols-2">
+                  <ProjectNameCard title="LTE Workshop" />
+                  <SessionList sessions={researchSessions} className="contents" />
+                </div>
+              </section>
+
+              {otherSessions.length > 0 ? (
+                <section aria-labelledby="other-projects-heading">
+                  <SectionLabel>MORE PROJECTS</SectionLabel>
+                  <h2 id="other-projects-heading" className="mt-4 text-3xl text-navy md:text-4xl">
+                    Other current projects
+                  </h2>
+                  <div className="mt-7">
+                    <SessionList sessions={otherSessions} />
+                  </div>
+                </section>
+              ) : null}
+            </div>
           </div>
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function ProjectNameCard({ title }: { title: string }) {
+  return (
+    <article className="flex min-h-48 flex-col justify-between rounded-3xl border border-navy/15 bg-card p-8">
+      <span className="label-mono text-navy/60">Project</span>
+      <h3 className="mt-10 text-3xl leading-tight text-navy">{title}</h3>
+    </article>
   );
 }

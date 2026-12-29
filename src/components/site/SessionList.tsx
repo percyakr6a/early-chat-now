@@ -4,9 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 import type { SessionRow } from "@/lib/srf.functions";
 import { formUrlFor } from "@/lib/project-links";
 
-export function SessionList({ sessions }: { sessions: SessionRow[] }) {
+export function SessionList({
+  sessions,
+  className = "grid gap-6 md:grid-cols-2",
+}: {
+  sessions: SessionRow[];
+  className?: string;
+}) {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className={className}>
       {sessions.map((session) => (
         <article
           key={session.id}

@@ -53,7 +53,7 @@ function Members() {
       <section className="px-5 py-20 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <div>
-            <SectionLabel>Core Team 2026</SectionLabel>
+            <SectionLabel>Core Team 2027</SectionLabel>
             <p className="mt-6 max-w-2xl text-lg text-navy/70">
               Each core has a head, co-head, and associate working together to keep the forum moving.
             </p>
@@ -78,7 +78,7 @@ function Members() {
           </div>
 
           <div className="mt-20">
-            <SectionLabel>Volunteers 2026</SectionLabel>
+            <SectionLabel>Volunteers 2027</SectionLabel>
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
               {VOLUNTEERS.map((group) => (
                 <div

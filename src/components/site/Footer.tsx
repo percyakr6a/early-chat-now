@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="bg-navy text-primary-foreground">
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-10">
-        <p className="label-mono text-lime">SRF / CMC / 2026</p>
+        <p className="label-mono text-lime">SRF / CMC / 2027</p>
         <h2 className="mt-6 max-w-3xl text-4xl leading-[0.95] md:text-6xl">
           Student Research Forum,
           <br />

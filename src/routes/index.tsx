@@ -43,7 +43,7 @@ function Home() {
 
         <div className="relative mx-auto max-w-[1400px]">
           <p className="label-mono flex items-center gap-3 text-lime">
-            <span className="h-px w-8 bg-lime" /> SRF / CMC / 2026
+            <span className="h-px w-8 bg-lime" /> SRF / CMC / 2027
           </p>
           <h1 className="mt-10 max-w-5xl text-[3.25rem] leading-[0.86] md:text-[7.5rem]">
             introducing a real <span className="text-cyan">research culture.</span>
@@ -52,14 +52,13 @@ function Home() {
             If you've ever questioned, "How can I do proper research that gets published at Chandka?" - then SRF-CMC is the answer for you.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfvBsCOakZttAD-ti6hj-Q04AWTCN3a43cGDB6lU5kFatJBjQ/viewform?usp=dialog"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/projects/$slug"
+              params={{ slug: "bls-project" }}
               className="inline-flex items-center gap-3 rounded-xl bg-lime px-6 py-4 text-sm font-bold text-navy transition-transform hover:-translate-y-0.5"
             >
-              join our cpr project <ArrowRight className="size-4" />
-            </a>
+              see our cpr highlights <ArrowRight className="size-4" />
+            </Link>
             <Link
               to="/members"
               className="inline-flex items-center rounded-xl border border-primary-foreground/30 px-6 py-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
