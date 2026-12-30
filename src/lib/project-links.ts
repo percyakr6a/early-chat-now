@@ -3,6 +3,24 @@ export const PROJECT_LINKS = [
   { slug: "research-discourse", label: "Research Discourse / Journal Club" },
 ] as const;
 
+export const PROJECT_MENU_GROUPS = [
+  {
+    label: "Med Ed",
+    projects: [{ slug: "bls-project", label: "The CPR Project" }],
+  },
+  {
+    label: "Humanity Initiative",
+    projects: [{ hash: "medical-camp", label: "Medical Camp" }],
+  },
+  {
+    label: "Research",
+    projects: [
+      { hash: "lte-workshop", label: "LTE Workshop" },
+      { slug: "research-discourse", label: "Research Discourse / Journal Club" },
+    ],
+  },
+] as const;
+
 const GOOGLE_FORM_URL = "https://forms.gle/";
 
 const FORM_URLS: Record<string, string> = {

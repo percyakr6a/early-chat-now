@@ -2,7 +2,33 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-import { PROJECT_LINKS } from "@/lib/project-links";
+import { PROJECT_MENU_GROUPS } from "@/lib/project-links";
+
+type MenuProject = (typeof PROJECT_MENU_GROUPS)[number]["projects"][number];
+
+function ProjectMenuLink({
+  project,
+  className,
+  onClick,
+}: {
+  project: MenuProject;
+  className: string;
+  onClick?: () => void;
+}) {
+  if ("slug" in project) {
+    return (
+      <Link to="/projects/$slug" params={{ slug: project.slug }} onClick={onClick} className={className}>
+        {project.label}
+      </Link>
+    );
+  }
+
+  return (
+    <Link to="/projects" hash={project.hash} onClick={onClick} className={className}>
+      {project.label}
+    </Link>
+  );
+}
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -49,17 +75,21 @@ export function Header() {
             >
               Projects <ChevronDown className="size-4 transition-transform group-hover:rotate-180" />
             </Link>
-            <div className="invisible absolute left-0 top-full w-72 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-card shadow-[0_18px_40px_-28px_var(--navy)]">
-                {PROJECT_LINKS.map((p) => (
-                  <Link
-                    key={p.slug}
-                    to="/projects/$slug"
-                    params={{ slug: p.slug }}
-                    className="block px-5 py-3 text-sm font-semibold text-navy/70 transition-colors hover:bg-navy/5 hover:text-navy"
-                  >
-                    {p.label}
-                  </Link>
+            <div className="invisible absolute left-0 top-full w-80 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+              <div className="max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-navy/15 bg-card shadow-[0_18px_40px_-28px_var(--navy)]">
+                {PROJECT_MENU_GROUPS.map((group) => (
+                  <div key={group.label} className="border-b border-navy/10 px-4 py-3 last:border-b-0">
+                    <p className="label-mono px-1 text-xs text-navy/50">{group.label}</p>
+                    <div className="mt-1">
+                      {group.projects.map((project) => (
+                        <ProjectMenuLink
+                          key={project.label}
+                          project={project}
+                          className="block rounded-lg px-2 py-2 text-sm font-semibold text-navy/70 transition-colors hover:bg-navy/5 hover:text-navy"
+                        />
+                      ))}
+                    </div>
+                  </div>
                 ))}
                 <Link
                   to="/projects"
@@ -110,17 +140,19 @@ export function Header() {
             <ChevronDown className={`size-4 transition-transform ${projectsOpen ? "rotate-180" : ""}`} />
           </button>
           {projectsOpen ? (
-            <div className="ml-3 flex flex-col gap-1 border-l border-navy/15 pl-3">
-              {PROJECT_LINKS.map((p) => (
-                <Link
-                  key={p.slug}
-                  to="/projects/$slug"
-                  params={{ slug: p.slug }}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-semibold text-navy/70"
-                >
-                  {p.label}
-                </Link>
+            <div className="ml-3 flex flex-col gap-3 border-l border-navy/15 pl-3">
+              {PROJECT_MENU_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <p className="label-mono px-3 pt-2 text-xs text-navy/50">{group.label}</p>
+                  {group.projects.map((project) => (
+                    <ProjectMenuLink
+                      key={project.label}
+                      project={project}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-navy/70"
+                    />
+                  ))}
+                </div>
               ))}
               <Link
                 to="/projects"

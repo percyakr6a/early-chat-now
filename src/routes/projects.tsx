@@ -47,7 +47,7 @@ export function ProjectsOverview({ sessions }: { sessions: Awaited<ReturnType<ty
                   Humanity Initiative
                 </h2>
                 <div className="mt-7 grid gap-6 md:grid-cols-2">
-                  <ProjectNameCard title="Medical Camp" />
+                  <ProjectNameCard id="medical-camp" title="Medical Camp" />
                 </div>
               </section>
 
@@ -57,7 +57,7 @@ export function ProjectsOverview({ sessions }: { sessions: Awaited<ReturnType<ty
                   Research
                 </h2>
                 <div className="mt-7 grid gap-6 md:grid-cols-2">
-                  <ProjectNameCard title="LTE Workshop" />
+                  <ProjectNameCard id="lte-workshop" title="LTE Workshop" />
                   <SessionList sessions={researchSessions} className="contents" />
                 </div>
               </section>
@@ -81,9 +81,9 @@ export function ProjectsOverview({ sessions }: { sessions: Awaited<ReturnType<ty
   );
 }
 
-function ProjectNameCard({ title }: { title: string }) {
+function ProjectNameCard({ id, title }: { id: string; title: string }) {
   return (
-    <article className="flex min-h-48 flex-col justify-between rounded-3xl border border-navy/15 bg-card p-8">
+    <article id={id} className="flex min-h-48 scroll-mt-24 flex-col justify-between rounded-3xl border border-navy/15 bg-card p-8">
       <span className="label-mono text-navy/60">Project</span>
       <h3 className="mt-10 text-3xl leading-tight text-navy">{title}</h3>
     </article>
