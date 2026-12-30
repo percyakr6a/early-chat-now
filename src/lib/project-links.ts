@@ -10,13 +10,13 @@ export const PROJECT_MENU_GROUPS = [
   },
   {
     label: "Humanity Initiative",
-    projects: [{ hash: "medical-camp", label: "Medical Camp" }],
+    projects: [{ hash: "medical-camp", label: "Medical Camp 2026" }],
   },
   {
     label: "Research",
     projects: [
       { hash: "lte-workshop", label: "LTE Workshop" },
-      { slug: "research-discourse", label: "Research Discourse / Journal Club" },
+      { slug: "research-discourse", label: "Journal Club" },
     ],
   },
 ] as const;
