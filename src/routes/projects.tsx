@@ -37,7 +37,19 @@ export function ProjectsOverview({ sessions }: { sessions: Awaited<ReturnType<ty
                   Med Ed
                 </h2>
                 <div className="mt-7 max-w-2xl">
-                  <SessionList sessions={medEdSessions} className="md:grid-cols-1" />
+                  <SessionList
+                    sessions={medEdSessions}
+                    className="md:grid-cols-1"
+                    cardOverrides={{
+                      "bls-project": {
+                        statusLabel: "SESSION 1 ENDED",
+                        statusTone: "lime",
+                        actionLabel: "View highlights",
+                        actionHref: "https://www.instagram.com/reels/DfZr6vQIOjX/",
+                        footerNote: null,
+                      },
+                    }}
+                  />
                 </div>
               </section>
 

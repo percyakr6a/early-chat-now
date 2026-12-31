@@ -7,21 +7,54 @@ import { formUrlFor } from "@/lib/project-links";
 export function SessionList({
   sessions,
   className = "grid gap-6 md:grid-cols-2",
+  cardOverrides,
 }: {
   sessions: SessionRow[];
   className?: string;
+  cardOverrides?: Partial<
+    Record<
+      string,
+      {
+        statusLabel?: string;
+        statusTone?: "lime";
+        actionLabel?: string;
+        actionHref?: string;
+        footerNote?: string | null;
+      }
+    >
+  >;
 }) {
   return (
     <div className={className}>
-      {sessions.map((session) => (
-        <article
-          key={session.id}
-          className="flex flex-col justify-between rounded-3xl border border-navy/15 bg-card p-8 transition-shadow hover:shadow-[0_18px_40px_-28px_var(--navy)]"
-        >
+      {sessions.map((session) => {
+        const override = cardOverrides?.[session.slug];
+        const footerNote =
+          override?.footerNote === null
+            ? null
+            : override?.footerNote ??
+              (session.registration_open ? "Registrations are open" : "Registration starts by 1 Oct");
+
+        return (
+            <article
+              key={session.id}
+              className="flex flex-col justify-between rounded-3xl border border-navy/15 bg-card p-8 transition-shadow hover:shadow-[0_18px_40px_-28px_var(--navy)]"
+            >
           <div className="flex flex-1 flex-col">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <span className="label-mono rounded-full bg-lime px-3 py-1 text-navy">{session.kicker}</span>
-              {session.registration_open ? (
+              {override?.statusLabel ? (
+                <span
+                  className={`label-mono inline-flex items-center gap-2 rounded-full px-3 py-1 ${
+                    override.statusTone === "lime" ? "bg-lime text-navy" : "border border-navy/20 text-navy/70"
+                  }`}
+                >
+                  <span
+                    className={`size-2 rounded-full ${override.statusTone === "lime" ? "bg-navy" : "bg-amber-400"}`}
+                    aria-hidden="true"
+                  />
+                  {override.statusLabel}
+                </span>
+              ) : session.registration_open ? (
                 <span className="label-mono inline-flex items-center gap-2 rounded-full border border-navy/20 px-3 py-1 text-navy/70">
                   <span className="size-2 rounded-full bg-lime" aria-hidden="true" />
                   Registrations ongoing
@@ -52,20 +85,18 @@ export function SessionList({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="label-mono text-navy/60">{session.meta}</span>
               <a
-                href={formUrlFor(session.slug)}
-                target="_blank"
-                rel="noreferrer"
+                href={override?.actionHref ?? formUrlFor(session.slug)}
+                {...(override?.actionHref ? {} : { target: "_blank", rel: "noreferrer" })}
                 className="inline-flex items-center gap-2 rounded-xl bg-lime px-5 py-3 text-sm font-bold text-navy transition-transform hover:-translate-y-0.5"
               >
-                Fill via Google Form <ArrowUpRight className="size-4" />
+                {override?.actionLabel ?? "Fill via Google Form"} <ArrowUpRight className="size-4" />
               </a>
             </div>
-            <p className="label-mono mt-4 text-navy/60">
-              {session.registration_open ? "Registrations are open" : "Registration starts by 1 Oct"}
-            </p>
+            {footerNote ? <p className="label-mono mt-4 text-navy/60">{footerNote}</p> : null}
           </div>
-        </article>
-      ))}
+            </article>
+        );
+      })}
     </div>
   );
 }
