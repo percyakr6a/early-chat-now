@@ -105,7 +105,18 @@ function Home() {
             SRF CMC calendar.
           </p>
           <div className="mt-14">
-            <SessionList sessions={sessions} />
+            <SessionList
+              sessions={sessions}
+              cardOverrides={{
+                "bls-project": {
+                  statusLabel: "SESSION 1 ENDED",
+                  statusTone: "lime",
+                  actionLabel: "View highlights",
+                  actionHref: "https://www.instagram.com/reels/DfZr6vQIOjX/",
+                  footerNote: null,
+                },
+              }}
+            />
           </div>
         </div>
       </section>
