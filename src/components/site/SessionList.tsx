@@ -32,7 +32,7 @@ export function SessionList({
           override?.footerNote === null
             ? null
             : override?.footerNote ??
-              (session.registration_open ? "Registrations are open" : "Registration starts by 1 Oct");
+              (session.registration_open ? "Registrations are open" : "DATE & VENUE: TBA");
 
         return (
             <article
