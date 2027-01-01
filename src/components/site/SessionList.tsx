@@ -62,7 +62,7 @@ export function SessionList({
               ) : (
                 <span className="label-mono inline-flex items-center gap-2 rounded-full border border-navy/20 px-3 py-1 text-navy/70">
                   <span className="size-2 rounded-full bg-amber-400" aria-hidden="true" />
-                  Curriculum finalising
+                  {" FINALISING"}
                 </span>
               )}
             </div>
